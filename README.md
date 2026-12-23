@@ -1,5 +1,5 @@
 <!-- ═══════════ HEADER ═══════════ -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=venom&height=240&color=0:0d1117,100:0d1117&text=ARNAB%20GHORUI&fontColor=00F5D4&fontSize=58&fontAlignY=42&stroke=F15BB5&strokeWidth=1.5&desc=%E2%9C%A6%20web%20%C2%B7%20e-commerce%20%C2%B7%20automation%20%E2%9C%A6&descAlignY=64&descSize=16&animation=twinkling" alt="header" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0b5d57,100:7a1f5c&text=ARNAB%20GHORUI&fontColor=00F5D4&fontSize=58&fontAlignY=42&stroke=F15BB5&strokeWidth=1.5&desc=%E2%9C%A6%20web%20%C2%B7%20e-commerce%20%C2%B7%20automation%20%E2%9C%A6&descAlignY=64&descSize=16&animation=twinkling" alt="header" />
 
 <div align="center">
 

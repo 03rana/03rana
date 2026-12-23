@@ -30,7 +30,22 @@ jobs:
   metrics:
     runs-on: ubuntu-latest
     steps:
+      # An expired token skips the refresh (keeping the last good images) instead of failing the run
+      - name: Check METRICS_TOKEN
+        id: token
+        env:
+          TOKEN: ${{ secrets.METRICS_TOKEN }}
+        run: |
+          status=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 -H "Authorization: Bearer $TOKEN" https://api.github.com/user || true)
+          if [ -z "$TOKEN" ] || [ "$status" = "401" ]; then
+            echo "::warning::METRICS_TOKEN is missing or expired, so the stats images were not refreshed. Create a new classic token and update the secret."
+            echo "valid=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "valid=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Stats + languages
+        if: steps.token.outputs.valid == 'true'
         uses: lowlighter/metrics@latest
         with:
           token: ${{ secrets.METRICS_TOKEN }}
@@ -42,6 +57,7 @@ jobs:
           plugin_languages_limit: 6
 
       - name: Trophies (achievements)
+        if: steps.token.outputs.valid == 'true'
         uses: lowlighter/metrics@latest
         with:
           token: ${{ secrets.METRICS_TOKEN }}

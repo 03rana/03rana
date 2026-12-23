@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # lets you run it by hand
   push:
     branches: [main]
-    paths: [".github/workflows/profile.yml"]
+    paths: [".github/workflows/profile.yml", "scripts/grow_snake.py"]
 
 permissions:
   contents: write
@@ -15,11 +15,17 @@ jobs:
   snake:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-neon.svg?palette=github-dark&color_snake=#F15BB5&color_dots=#161b22,#0b3d3a,#0e6b63,#0aa89a,#00F5D4
+      # snk draws a fixed-length snake; make it one block longer per contribution eaten
+      - name: Grow the snake
+        run: sudo python3 scripts/grow_snake.py dist/snake-neon.svg
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

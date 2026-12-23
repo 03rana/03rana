@@ -4,7 +4,7 @@
 <div align="center">
 
 <a href="https://arnab-ghorui.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2600&pause=700&color=00F5D4&center=true&vCenter=true&multiline=false&width=520&height=40&lines=%3E+booting+profile...;%3E+loading+shopify+%2B+email+modules...;%3E+automation+engine+online+%E2%9C%93;%3E+ready+to+build." alt="terminal typing" />
+  <img width="100%" src="https://raw.githubusercontent.com/03rana/03rana/main/assets/typing.svg" alt="terminal typing" />
 </a>
 
 <br/>
